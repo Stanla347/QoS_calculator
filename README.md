@@ -6,6 +6,7 @@ Website kalkulator **Quality of Service** jaringan: Throughput, Packet Loss, Del
 - Kalkulator 4 parameter dengan hasil langsung dan substitusi rumus (sama seperti perhitungan manual/Excel).
 - Impor CSV (format Excel Anda: pemisah `;`, desimal koma) — otomatis menghitung Total Delay, Total Jitter, dan Jumlah Paket, lengkap dengan grafik.
 - Pilihan mode jitter: **bertanda** (persis Excel) atau **absolut**.
+- Ekspor tabel per paket ke **Excel XLSX** dengan rumus aktif untuk delay, jitter, total, dan rata-rata, atau ke **CSV** berisi nilai hasil perhitungan.
 - Indeks TIPHON per parameter + indeks rata-rata + kategori.
 - Halaman Fungsi & Rumus, Cara Konvensional (Wireshark + Excel), Tabel Indeks, dan Riwayat (disimpan di browser, bisa ekspor CSV).
 - Salin hasil, cetak/PDF.
@@ -30,6 +31,7 @@ No.;Time;;time 1;time 2;delay;;delay 1';delay 2;jitter
 - Jumlah paket = banyaknya baris bernomor (sama seperti Excel).
 - Kolom `delay` dan `jitter` dipakai apa adanya; bila kosong, dihitung dari `time 2 − time 1` dan `delay 2 − delay 1`.
 - Tombol **Unduh contoh format CSV** di halaman Impor CSV memberi file contoh.
+- Pada hasil impor CSV, pilih **Excel (.xlsx)** untuk dokumen dengan rumus yang dapat diedit; pilih **CSV (.csv)** untuk nilai hasil perhitungan.
 
 ## Deploy ke GitHub Pages
 1. Buat repository baru di GitHub (mis. `qos-calculator`).
