@@ -1089,7 +1089,7 @@ function downloadRowsXlsx() {
       raw.no[ri], raw.T[ri], '', formula(`B${row}`), m < n - 1 ? formula(`B${row + 1}`) : '',
       formula(`IF(OR(D${row}="",E${row}=""),"",E${row}-D${row})`), '',
       formula(`F${row}`), m < n - 1 ? formula(`F${row + 1}`) : '',
-      formula(`IF(OR(H${row}="",I${row}=""),"",${jm === 'abs' ? 'ABS(' : ''}I${row}-H${row}${jm === 'abs' ? ')' : ''})`)
+      m < n - 2 ? formula(jm === 'abs' ? `ABS(I${row}-H${row})` : `I${row}-H${row}`) : ''
     ]);
   });
   const endDataRow = n + 1, totalRow = n + 3, averageRow = n + 4;
