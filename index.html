@@ -1095,7 +1095,7 @@ function downloadRowsXlsx() {
   const endDataRow = n + 1, totalRow = n + 3, averageRow = n + 4;
   const jitterLabel = jm === 'abs' ? 'jitter absolut' : 'jitter';
   rows.push([], ['', '', '', '', 'Total delay', formula(`SUM(F2:F${endDataRow})`), '', '', `Total ${jitterLabel}`, formula(`SUM(J2:J${endDataRow})`)]);
-  rows.push(['', '', '', '', 'Rata delay (dibagi jumlah paket)', formula(`F${totalRow}/${n}`), '', '', `Rata ${jitterLabel} (dibagi jumlah paket)`, formula(`J${totalRow}/${n}`)]);
+  rows.push(['', '', '', '', 'Rata delay (dibagi jumlah paket)', formula(`F${totalRow}/A${endDataRow}`), '', '', `Rata ${jitterLabel} (dibagi jumlah paket)`, formula(`J${totalRow}/A${endDataRow}`)]);
   const cellXml = (value, row, col) => {
     if (value == null || value === '') return '';
     const ref = `${columnName(col)}${row}`;
@@ -1103,7 +1103,8 @@ function downloadRowsXlsx() {
     if (typeof value === 'number' && Number.isFinite(value)) return `<c r="${ref}"><v>${value}</v></c>`;
     return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
   };
-  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:J${averageRow}"/><sheetData>${rows.map((cells, ri) => {
+  const activeCell = `J${averageRow}`;
+  const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:J${averageRow}"/><sheetViews><sheetView tabSelected="1" workbookViewId="0"><selection activeCell="${activeCell}" sqref="${activeCell}"/></sheetView></sheetViews><sheetData>${rows.map((cells, ri) => {
     const row = ri + 1, content = cells.map((value, col) => cellXml(value, row, col)).join('');
     return `<row r="${row}">${content}</row>`;
   }).join('')}</sheetData></worksheet>`;
